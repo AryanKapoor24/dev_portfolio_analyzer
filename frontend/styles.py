@@ -11,7 +11,7 @@ CSS = """
 <style>
 /* Tighter top spacing */
 .block-container {
-    padding-top: 2.5rem;
+    padding-top: 0;
     max-width: 1200px;
 }
 
@@ -88,40 +88,97 @@ CSS = """
     padding-top: 0.5rem;
 }
 .profile img {
-    width: 96px;
-    height: 96px;
+    width: 150px;
+    height: 150px;
     border-radius: 50%;
-    border: 2px solid #30363d;
+    border: 3px solid #30363d;
 }
 .profile .name {
-    font-size: 1.25rem;
+    font-size: 1.6rem;
     font-weight: 700;
-    margin-top: 0.6rem;
+    margin-top: 0.75rem;
 }
 .profile .login a {
     color: #8b949e;
+    font-size: 1.1rem;
     text-decoration: none;
 }
 .profile .bio {
     color: #c9d1d9;
-    font-size: 0.9rem;
-    margin-top: 0.5rem;
+    font-size: 1rem;
+    margin-top: 0.6rem;
 }
 .profile .meta {
     color: #8b949e;
-    font-size: 0.85rem;
-    margin-top: 0.4rem;
+    font-size: 0.95rem;
+    margin-top: 0.5rem;
 }
 .profile .stats {
     display: flex;
     justify-content: center;
-    gap: 1.25rem;
-    margin-top: 0.75rem;
-    font-size: 0.9rem;
+    gap: 1.5rem;
+    margin-top: 1rem;
+    font-size: 1.05rem;
     color: #8b949e;
 }
 .profile .stats b {
     color: #e6edf3;
+    font-size: 1.25rem;
+}
+
+/* Bigger sidebar buttons (GitHub profile, Refresh data, Log out) */
+[data-testid="stSidebar"] .stButton button,
+[data-testid="stSidebar"] .stLinkButton a {
+    min-height: 3rem;
+}
+[data-testid="stSidebar"] .stButton button p,
+[data-testid="stSidebar"] .stLinkButton a p {
+    font-size: 1.05rem;
+}
+
+/* ---------- Top bar ---------- */
+/* The main area is the reference size, so the bar can span all of it */
+[data-testid="stMain"] {
+    container-type: inline-size;
+}
+/* Streamlit's own (empty, see-through) header sits over the bar:
+   let clicks pass through it, except on its own buttons */
+[data-testid="stHeader"] {
+    pointer-events: none;
+}
+[data-testid="stHeader"] button,
+[data-testid="stHeader"] a {
+    pointer-events: auto;
+}
+/* Full-width bar: stretch past the centered content on both sides */
+.st-key-topbar {
+    width: 100cqw !important;
+    max-width: none !important;
+    margin-left: calc(50% - 50cqw);
+    /* cancel the gap left by the hidden <style> element above */
+    margin-top: -1rem;
+    margin-bottom: 1.5rem;
+    /* extra right padding leaves room for Streamlit's own menu icons */
+    padding: 0.85rem 4.5rem 0.85rem 2.5rem;
+    background: #161b22;
+    border-bottom: 1px solid #30363d;
+}
+.topbar-brand {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+}
+.topbar-brand .brand {
+    font-size: 1.9rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #58a6ff, #a371f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.topbar-brand .tagline {
+    color: #8b949e;
+    font-size: 1rem;
 }
 
 /* Muted helper text */

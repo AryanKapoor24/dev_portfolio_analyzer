@@ -4,7 +4,8 @@ import streamlit as st
 
 from auth.github_oauth import (
     get_github_login_url,
-    exchange_code_for_token
+    exchange_code_for_token,
+    revoke_token
 )
 
 from backend.github_api import get_github_user, GitHubAuthError
@@ -22,6 +23,7 @@ from frontend.components import (
     build_repo_table,
     render_login,
     render_sidebar,
+    render_topbar,
     render_header,
     render_kpis,
     render_overview,
@@ -74,6 +76,17 @@ def get_ai_insights(username, generated_at, _portfolio):
 # ==========================================
 
 def logout():
+    token = st.session_state.get("github_token")
+    user = st.session_state.get("github_user")
+
+    if token:
+        # Drop this user's cached portfolio
+        if user:
+            get_portfolio.clear(user["login"], token)
+
+        # Kill the token on GitHub's side (never blocks logout)
+        revoke_token(token)
+
     # Forget the token and user for this browser session
     for key in ("github_token", "github_user", "ai_requested"):
         st.session_state.pop(key, None)
@@ -128,6 +141,15 @@ if code and "github_token" not in st.session_state:
             "GitHub sign-in failed or the link expired. Please try again.",
             icon=":material/error:"
         )
+
+
+# ==========================================
+# Top Bar (Log out button only when signed in)
+# ==========================================
+
+render_topbar(
+    on_logout=logout if "github_token" in st.session_state else None
+)
 
 
 # ==========================================

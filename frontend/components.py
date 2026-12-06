@@ -236,6 +236,36 @@ def render_sidebar(user, on_refresh, on_logout):
 
 
 # ==========================================
+# Top bar
+# ==========================================
+
+def render_topbar(on_logout=None):
+    # Full-width bar at the very top: app name on the left,
+    # Log out on the far right (only when signed in).
+    # key="topbar" gives it the CSS class .st-key-topbar (see styles.py).
+    with st.container(
+        horizontal=True,
+        horizontal_alignment="distribute",
+        vertical_alignment="center",
+        key="topbar",
+    ):
+        render_html("""
+            <div class="topbar-brand">
+                <span class="brand">DevFolio</span>
+                <span class="tagline">GitHub Portfolio Analyzer</span>
+            </div>
+        """)
+
+        if on_logout:
+            st.button(
+                "Log out",
+                icon=":material/logout:",
+                on_click=on_logout,
+                key="topbar_logout",
+            )
+
+
+# ==========================================
 # Header + KPIs
 # ==========================================
 
