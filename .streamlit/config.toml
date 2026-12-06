@@ -13,6 +13,9 @@ dataframeHeaderBackgroundColor = "#161b22"
 primaryColor = "#3987e5"
 linkColor = "#58a6ff"
 
+# Bigger text everywhere (Streamlit default is 16)
+baseFontSize = 18
+
 baseRadius = "10px"
 buttonRadius = "8px"
 showWidgetBorder = true

@@ -12,12 +12,21 @@ CSS = """
 /* Tighter top spacing */
 .block-container {
     padding-top: 0;
-    max-width: 1200px;
+    max-width: 1500px;
 }
 
 /* KPI cards: wrap instead of squeezing on narrow screens */
 [data-testid="stMetric"] {
-    min-width: 150px;
+    min-width: 170px;
+    padding: 1.1rem 1.25rem;
+}
+[data-testid="stMetricValue"] {
+    font-size: 2.6rem;
+}
+
+/* Bigger tab labels */
+[data-baseweb="tab"] p {
+    font-size: 1.1rem;
 }
 
 /* ---------- Login page ---------- */

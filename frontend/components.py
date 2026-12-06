@@ -80,14 +80,14 @@ def build_repo_table(repos, analyzed_repos):
 
 def horizontal_bar_chart(df, label_field, value_field, value_title, value_format):
     # Single-series sorted bar chart: one hue, thin bars, value labels at bar end
-    height = max(len(df) * 34, 120)
+    height = max(len(df) * 44, 150)
 
     base = alt.Chart(df).encode(
         y=alt.Y(
             f"{label_field}:N",
             sort=df[label_field].tolist(),
             title=None,
-            axis=alt.Axis(labelLimit=180, labelColor="#c9d1d9", ticks=False, domain=False),
+            axis=alt.Axis(labelLimit=220, labelFontSize=14, labelColor="#c9d1d9", ticks=False, domain=False),
         ),
         x=alt.X(
             f"{value_field}:Q",
@@ -105,14 +105,14 @@ def horizontal_bar_chart(df, label_field, value_field, value_title, value_format
     bars = base.mark_bar(
         color=CHART_BLUE,
         cornerRadiusEnd=4,
-        size=18,
+        size=24,
     )
 
     labels = base.mark_text(
         align="left",
         dx=6,
         color=TEXT_MUTED,
-        fontSize=12,
+        fontSize=14,
     ).encode(
         text=alt.Text(f"{value_field}:Q", format=value_format)
     )
